@@ -65,7 +65,8 @@
     "@modelcontextprotocol/server": "$@modelcontextprotocol/server",
     "vite": "8.2.4",
     "miniflare": {
-      "undici": "7.30.1"
+      "undici": "7.30.1",
+      "ws": "8.23.1"
     }
   }
 }
