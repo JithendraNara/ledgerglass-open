@@ -1,6 +1,203 @@
 {
   "capabilities": [
     {
+      "delivery": "private-note",
+      "id": "bounded-agent-reads",
+      "last_verified": "2026-12-08",
+      "maturity": "experimental",
+      "problem": "Large finance reads can be cut off by an agent gateway before the last date or search hit.",
+      "public_artifacts": [
+        "generic bounded-response note"
+      ],
+      "research_refs": [
+        "actual-architecture"
+      ],
+      "summary": "History preserves key dates and provides a narrower evidence path. Search preserves fetchable top-level hits and omits a duplicate list on large replies.",
+      "title": "Bound history and search replies"
+    },
+    {
+      "delivery": "private-note",
+      "id": "bill-calendar-evidence-sections",
+      "last_verified": "2026-12-06",
+      "maturity": "experimental",
+      "problem": "Historical unknown payment evidence can obscure upcoming obligations and qualify funding conclusions.",
+      "public_artifacts": [
+        "generic evidence-boundary note"
+      ],
+      "research_refs": [
+        "actual-architecture"
+      ],
+      "summary": "A calendar groups observed obligations by timing and exposes an evidence-qualified funding verdict without discarding historical records.",
+      "title": "Separate bill history from upcoming obligations"
+    },
+    {
+      "delivery": "private-note",
+      "id": "transaction-window-coverage",
+      "last_verified": "2026-12-06",
+      "maturity": "experimental",
+      "problem": "An empty cached result does not prove that a provider supplied every transaction in the requested period.",
+      "public_artifacts": [
+        "generic evidence-boundary note"
+      ],
+      "research_refs": [
+        "actual-architecture"
+      ],
+      "summary": "Transaction summaries distinguish unproven window coverage from evidence that establishes completeness or a gap, without inferring completeness from balance freshness.",
+      "title": "Qualify transaction-window completeness"
+    },
+    {
+      "delivery": "private-note",
+      "id": "live-supplemental-observations",
+      "last_verified": "2026-12-06",
+      "maturity": "experimental",
+      "problem": "A live balance snapshot and posted activity do not necessarily share a balance basis or cutoff.",
+      "public_artifacts": [
+        "generic evidence-boundary note"
+      ],
+      "research_refs": [
+        "actual-architecture"
+      ],
+      "summary": "An owner-authorized input can retain dated balance evidence and stable-ID posted activity without claiming statement reconciliation or displacing primary evidence.",
+      "title": "Separate dated snapshots from statement proof"
+    },
+    {
+      "delivery": "private-note",
+      "id": "question-first-agent-routing",
+      "last_verified": "2026-12-06",
+      "maturity": "stable",
+      "problem": "Broad startup reads can obscure the evidence needed for a focused question.",
+      "public_artifacts": [
+        "generic interface design note"
+      ],
+      "research_refs": [
+        "actual-architecture"
+      ],
+      "summary": "Agents can start with a targeted read or request a compact guide and freshness summary without losing access to detailed diagnostics.",
+      "title": "Question-first agent routing"
+    },
+    {
+      "delivery": "private-note",
+      "id": "payment-preview-freshness",
+      "last_verified": "2026-12-08",
+      "maturity": "experimental",
+      "problem": "Warnings about unrelated accounts can misrepresent the basis of a simulated payment.",
+      "public_artifacts": [
+        "generic evidence-boundary note"
+      ],
+      "research_refs": [
+        "actual-architecture"
+      ],
+      "summary": "A payment preview reports the selected accounts' balance freshness and labels utilization calculated from stale balances.",
+      "title": "Scope payment preview evidence"
+    },
+    {
+      "delivery": "private-note",
+      "id": "provisional-intake-retirement",
+      "last_verified": "2026-12-06",
+      "maturity": "stable",
+      "problem": "An unused provisional input can look like an active source of ledger truth.",
+      "public_artifacts": [
+        "generic evidence-boundary note"
+      ],
+      "research_refs": [
+        "actual-architecture"
+      ],
+      "summary": "A provisional intake was retired without changes to canonical provider ingestion, statement evidence, or historical storage.",
+      "title": "Separate provisional inputs from counted evidence"
+    },
+    {
+      "delivery": "private-note",
+      "id": "account-provider-preference",
+      "last_verified": "2026-11-19",
+      "maturity": "experimental",
+      "problem": "Owner feed choices must not affect unrelated accounts or rewrite financial evidence.",
+      "public_artifacts": [
+        "generic provider preference note"
+      ],
+      "research_refs": [
+        "simplefin-protocol",
+        "plaid-accounts-api"
+      ],
+      "summary": "A private preference chooses an eligible provider and controls account notices independently of immutable source times and history.",
+      "title": "Account-scoped provider and notice choices"
+    },
+    {
+      "delivery": "private-note",
+      "id": "durable-provider-ingestion",
+      "last_verified": "2026-11-16",
+      "maturity": "experimental",
+      "problem": "A client disconnect must not abandon partially persisted provider evidence.",
+      "public_artifacts": [
+        "generic durable ingestion note"
+      ],
+      "research_refs": [
+        "simplefin-protocol"
+      ],
+      "summary": "Private ingestion returns an accepted receipt and processes immutable input through bounded durable checkpoints, independently of the client connection.",
+      "title": "Request-independent provider ingestion"
+    },
+    {
+      "delivery": "private-note",
+      "id": "bounded-ingestion-cost",
+      "last_verified": "2026-11-18",
+      "maturity": "experimental",
+      "problem": "Refreshing unchanged evidence can unnecessarily rebuild derived projections or scan unrelated history.",
+      "public_artifacts": [
+        "generic ingestion performance note"
+      ],
+      "research_refs": [
+        "simplefin-protocol"
+      ],
+      "summary": "Private ingestion uses keyed evidence lookups and dependency-aware projection refreshes, checked against synthetic history and projection definitions.",
+      "title": "Bounded ingestion query cost"
+    },
+    {
+      "delivery": "private-note",
+      "id": "bounded-account-read-cost",
+      "last_verified": "2026-12-05",
+      "maturity": "experimental",
+      "problem": "Account, coverage, and balance-sign evidence reads can scan history before narrowing to eligible accounts or relevant observations.",
+      "public_artifacts": [
+        "generic account read performance note"
+      ],
+      "research_refs": [
+        "simplefin-protocol"
+      ],
+      "summary": "Private reads seek indexed balance evidence and narrow to eligible accounts without changing transaction cadence or historical sign evidence.",
+      "title": "Bounded account evidence reads"
+    },
+    {
+      "delivery": "private-note",
+      "id": "scoped-recovery-and-staged-waits",
+      "last_verified": "2026-10-23",
+      "maturity": "experimental",
+      "problem": "Aggregate health flags and partial delivery can produce premature recovery or unnecessary owner tasks.",
+      "public_artifacts": [
+        "generic evidence-boundary note"
+      ],
+      "research_refs": [
+        "simplefin-protocol",
+        "plaid-transactions-api"
+      ],
+      "summary": "Private reads distinguish proven source recovery and scheduled waits from unresolved discrepancies. Historical partial recovery receipts do not establish current queue trouble.",
+      "title": "Recovery requires scoped evidence"
+    },
+    {
+      "delivery": "private-note",
+      "id": "calendar-arrears-and-timing",
+      "last_verified": "2026-10-22",
+      "maturity": "experimental",
+      "problem": "Overlapping minima and account-side credits can overstate funding needs or incoming cash.",
+      "public_artifacts": [
+        "generic evidence-boundary note"
+      ],
+      "research_refs": [
+        "plaid-accounts-api"
+      ],
+      "summary": "A private read model separates intrinsic inflows from debt payments, counts included arrears once, and retains bounded unproven timing candidates without hiding balance disputes.",
+      "title": "Bounded evidence for calendar funding"
+    },
+    {
       "delivery": "case-study",
       "id": "evidence-ledger",
       "last_verified": "2026-08-20",
@@ -141,7 +338,7 @@
     {
       "delivery": "case-study",
       "id": "deterministic-finance",
-      "last_verified": "2026-09-03",
+      "last_verified": "2026-11-13",
       "maturity": "stable",
       "problem": "Spending, debt, transfers, and recurring commitments should not change because a language model phrased them differently.",
       "public_artifacts": [
@@ -157,7 +354,7 @@
         "cfpb-payment-allocation",
         "cfpb-repayment-disclosures"
       ],
-      "summary": "Deterministic read models calculate cashflow, debt, net worth, merchants, transfers, and recurring cadence before narrative is added. Statement-scoped APR allocations support read-only payment and payoff previews, while unknown issuer priority or deferred-interest behavior causes explicit abstention. Confirmed transfer and refund relationships lock a row's effective flow kind against divergent deterministic rules, so derived-state replay converges to zero writes.",
+      "summary": "Deterministic read models calculate cashflow, debt, net worth, merchants, transfers, and recurring cadence before narrative is added. Merchant lookup resolves aliases to stored canonical keys, retains source-text matches as separate evidence, and reports separate totals when multiple merchant keys match. The overview reports purchase spend and excluded refunds separately and supplies an exact merchant drill-down over the same purchase scope. Statement-scoped APR allocations support read-only payment and payoff previews, while unknown issuer priority or deferred-interest behavior causes explicit abstention. Confirmed transfer and refund relationships lock a row's effective flow kind against divergent deterministic rules, so derived-state replay converges to zero writes. A recurring series is identified by merchant, currency, amount band, and billing-day anchor, so two subscriptions from one merchant in one price band stay distinct. The monthly commitment count is the merchant-level series list, not the per-account detector.",
       "title": "The totals do not need a model"
     },
     {
@@ -306,6 +503,23 @@
     },
     {
       "delivery": "private-note",
+      "id": "owner-write-confirmation-and-refresh-gates",
+      "last_verified": "2026-12-09",
+      "maturity": "stable",
+      "problem": "A review step must not mutate evidence, and a provider call must not exceed the reviewed scope.",
+      "public_artifacts": [
+        "generic owner confirmation boundary"
+      ],
+      "research_refs": [
+        "mcp-tool-input-validation",
+        "plaid-transactions-api",
+        "plaid-accounts-api"
+      ],
+      "summary": "Evidence previews do not write, policy confirmation binds to the reviewed revision, and a read-only status explains paid refresh controls. Scoped requests must match the provider dispatch scope.",
+      "title": "Confirm owner writes and bound paid refreshes"
+    },
+    {
+      "delivery": "private-note",
       "id": "finance-ai-read-freshness",
       "last_verified": "2026-09-27",
       "maturity": "experimental",
@@ -355,6 +569,23 @@
       ],
       "summary": "Published finance tool inputs reject unknown arguments and name the rejected key, and tool execution errors carry explicit typed codes and retryability instead of relying on raw English substring guesses. Owner relationship decisions record a reason, and reads expose that reason with actor provenance. Machine matches are attributed to the matcher. Default transfer reads return one effective head per endpoint pair while historical identities remain. Deliberately open evidence records stay open.",
       "title": "Tool inputs reject unknown arguments"
+    },
+    {
+      "delivery": "case-study",
+      "id": "transaction-tags",
+      "last_verified": "2026-10-15",
+      "maturity": "experimental",
+      "problem": "Labeling transactions with multiple projects, purposes, or contexts without corrupting single-axis category totals or splitting transaction amounts.",
+      "public_artifacts": [
+        "transaction tags contract",
+        "tag summary query shape",
+        "non-additive grouping policy"
+      ],
+      "research_refs": [
+        "actual-architecture"
+      ],
+      "summary": "Transaction tags sit orthogonally alongside effective category and flow kind. Each row carries zero to many tags. Tags provide grouping and filtering without altering spend totals, cashflow math, or budgets. Slugs are normalized and limited to 200 active definitions; writes use the established preview-hash-apply pattern with append-only revisioned events.",
+      "title": "Non-additive transaction tags"
     }
   ],
   "generated": true,
