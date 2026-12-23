@@ -43,21 +43,21 @@
     "@cloudflare/workers-types": "5.20261006.1",
     "@types/express": "^5.0.6",
     "@types/node": "^22.10.5",
-    "astro": "^7.2.1",
+    "astro": "^7.4.5",
     "cookie": "^2.0.1",
     "tsx": "^4.23.12",
     "typescript": "^5.7.2",
-    "vitest": "4.1.11",
+    "vitest": "4.1.12",
     "wrangler": "^4.149.0"
   },
   "engines": {
     "node": ">=22.18.0"
   },
   "overrides": {
-    "@hono/node-server": "^2.0.12",
+    "@hono/node-server": "^2.1.6",
     "body-parser": "^2.4.0",
-    "fast-uri": "3.1.8",
-    "hono": "^4.12.30",
+    "fast-uri": "3.1.9",
+    "hono": "^4.13.16",
     "devalue": "5.9.3",
     "undici@>=7.0.0 <8.0.0": "7.30.1",
     "@modelcontextprotocol/sdk": "$@modelcontextprotocol/sdk",
@@ -67,6 +67,10 @@
     "miniflare": {
       "undici": "7.30.1",
       "ws": "8.23.1"
-    }
+    },
+    "css-select": "^7.0.0",
+    "ip-address": "^10.7.4",
+    "semver": "^7.8.6",
+    "css-what": "^8.1.0"
   }
 }
